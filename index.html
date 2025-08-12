@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打企鵝 / 河豚 小遊戲（Web）</title>
+    <!-- 載入 CheerpJ runtime（官方 CDN） -->
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+    <style>
+      html, body { height: 100%; margin: 0; background:#111; color:#eee; font-family: system-ui, sans-serif; }
+      #app { display:flex; flex-direction:column; align-items:center; gap:12px; padding:16px; }
+      .frame { background:#222; padding:8px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,.4); }
+      .hint { opacity:.8; font-size:14px; }
+      button { padding:8px 14px; cursor:pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h1>打企鵝 / 河豚 小遊戲</h1>
+      <div class="hint">首次載入需等幾秒下載執行環境，之後會快很多。</div>
+
+      <!-- CheerpJ 會把 Swing 畫面渲染到這個容器 -->
+      <div id="swing-root" class="frame"></div>
+
+      <div>
+        <button id="runBtn">啟動遊戲</button>
+      </div>
+    </div>
+
+    <!-- 用 ES modules，這樣可以 top-level await -->
+    <script type="module">
+      // 初始化 CheerpJ
+      await cheerpjInit();
+
+      // 建立一個 800x600 的視窗區（可依你的視窗大小調整）
+      // 你的 BaseGamePanel 是 600x400 + 上方工具列，800x600 會比較保險不被裁切
+      const canvas = cheerpjCreateDisplay(800, 600);
+      document.getElementById('swing-root').appendChild(canvas);
+
+      // 點按鈕時啟動 JAR（把檔名換成你的）
+      document.getElementById('runBtn').addEventListener('click', async () => {
+        // 如果你的 JAR 有指定 Main-Class，這行會直接跑 main()
+        await cheerpjRunJar("your-game.jar");
+      });
+    </script>
+  </body>
+</html>
